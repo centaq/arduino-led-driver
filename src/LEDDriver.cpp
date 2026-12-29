@@ -1,7 +1,7 @@
 
 #include "LEDDriver.h"
 
-LEDDriver::LEDDriver(uint8_t *outputs, uint8_t count) {
+LEDDriver::LEDDriver(const uint8_t *outputs, uint8_t count) {
   uint8_t i = 0;
   for (; i < count && i < MAX_LED_CHANNELS; i++) {
     _outputs[i] = outputs[i];
@@ -91,12 +91,12 @@ uint8_t LEDDriver::getChannelValue(uint8_t channel) {
   return (uint8_t)_currValue;
 }
 
-void LEDDriver::log(char *msg) {
+void LEDDriver::log(const char *msg) {
   if (logger)
     logger(msg);
 }
 
-void LEDDriver::log(String msg) {
+void LEDDriver::log(const String msg) {
   if (logger)
     logger(msg.c_str());
 }
