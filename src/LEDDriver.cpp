@@ -37,17 +37,17 @@ void LEDDriver::process() {
             _currValue[i] = _currValue[i] + changeStep;
             setValue = min(_destValue[i], floor(_currValue[i] + allowedDoubleError)); 
           }
-          
-          _currValueInt[i] = setValue;
-          
-          if (setValue == _destValue[i]) {
-            _currValue[i] = _destValue[i];
-          }
         }
+        
+        _currValueInt[i] = setValue;
+        if (setValue == _destValue[i]) {
+          _currValue[i] = _destValue[i];
+        }
+        
         uint8_t range_min = min(_startValue[i], _destValue[i]);
         uint8_t range_max = max(_startValue[i], _destValue[i]);
         if (range_min <= setValue && setValue <= range_max) {
-          analogWrite(i + 2, setValue);
+          analogWrite(_outputs[i], setValue);
         }
       }
     }
@@ -88,7 +88,7 @@ uint8_t LEDDriver::getChannelValue(uint8_t channel) {
     return 0;
   }
   
-  return (uint8_t)_currValue;
+  return _currValueInt[channel - 1];
 }
 
 void LEDDriver::log(const char *msg) {
